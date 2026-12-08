@@ -65,10 +65,24 @@
             #endregion
 
             #region Masodik feladat - átlag számítás
+            
+            Console.WriteLine("\\nMásodik feladat");
 
             /*
              * Írd ki a gyümölcsök átlag súlyát
              */
+            int gyumolcsokSzama = gyumolcsok.Count;
+            double osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszSuly += gy.Suly;
+            }
+            double atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag súlya: {atlagSuly}");
+            Console.WriteLine($"A gyumolcsok átlag súlya: {Math.Round(atlagSuly, 2)}");
+
+            //Math.Round(atlagSuly, 2);
+
 
             /*
              * Írd ki a gyümölcsök átlag árát
@@ -85,13 +99,22 @@
             #endregion
 
             #region Harmadik feladat - beépített metódusok
+            Console.WriteLine("\nHaramadik feladat");
 
             /*
              * Hozz létre egy új gyümölcsöt
              * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
              * Helyezd be a listában az utolsó előtti helyre
-             * Írd ki, mi van a 4-es indexű helyen a listában
+             * Írd ki, mi van a 4-es indexű helyen a listában (neve)
              */
+            Gyumolcs kiwi = new Gyumolcs("kiwi", 0.3, "zöld", 56);
+            bool kiwiBenneVane = gyumolcsok.Contains(kiwi);
+            Console.WriteLine($"Benne van-e a kiwi: {kiwiBenneVane}");
+
+
+            gyumolcsok.Insert(gyumolcsok.Count-2, kiwi);
+            Console.WriteLine($"Negyedik index gyümölcs neve: {gyumolcsok[4].Nev}");
+
 
             /*
              * Hozz létre egy új gyümölcsöt
@@ -99,6 +122,33 @@
              * Helyezd be a listában az utolsó helyre
              * Írd ki, mi van a 0 indexű helyen a listában
              */
+
+            /* 
+             * Helyezd be az utolsó helyre a banánt (hogy 2 banán legyena listában)
+             * Írd ki, hogy mi a banán indexe
+             * 
+             * metódus: IndexOf
+             */
+
+
+            /* 
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki a banánt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            * 
+            * metódus: Remove
+            */
+
+
+            /* 
+            * Add hozzá a banánt a listához
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki az utolsó indexen lévő gyümölcsöt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            * 
+            * metódus: RemoveAt
+            */
+
 
             /*
              * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
@@ -112,6 +162,8 @@
             #endregion
 
             #region Negyedik feladat - dictionary kiírás
+
+            Console.WriteLine("\nNegyedik feladat");
 
             Dictionary<string, Gyumolcs> kedvencGyumolcs = new Dictionary<string, Gyumolcs>()
             {
@@ -127,11 +179,49 @@
                 Változtasd meg 'jános' kedvenc gyümölcsét szilva-ra
              */
 
+            foreach (KeyValuePair<string, Gyumolcs> kvp in kedvencGyumolcs)
+            {
+                string nev = kvp.Key;
+                Gyumolcs kedvencGYumolcs = kvp.Value;
+
+                Console.WriteLine($"{nev} kedvenc gyumolcse {kedvencGYumolcs.Nev}");
+            }
+
+            Gyumolcs janosGyumolcse = kedvencGyumolcs["jános"];
+            Console.WriteLine($"János kedvenc gyümölcse: {janosGyumolcse.Nev}");
+
+            kedvencGyumolcs["jános"] = szilva;
+            Gyumolcs janosGyumolcse2 = kedvencGyumolcs["jános"];
+            Console.WriteLine($"János kedvenc gyümölcse: {janosGyumolcse2.Nev}");
+
+
             /*
                 Írd ki azoknak az embereknek a nevét, kedvenc gyümölcsének nevét és súlyát, akiknek a kedvenc gyümölcse 0.5 súly fölött van
                 Írd ki, hogy mi 'géza a kedvenc gyümölcse (neve és súlya)
                 Vedd fel 'ödön'-t a dictionary-be és legyen a kedvencs gyümölcse az alma
              */
+
+
+
+
+            /*
+             * Írd ki azon emberek nevét , kedvenc gyümölcsének nevét, színét és árát
+             * akik kedvenc gyümölcse 'piros' ÉS az ára 90 fölött van
+             */
+
+
+            /* !!!!! Az egészet egy for/foreach ciklussal oldd meg:
+             * 
+             * Azok az emberek, akiknek a kedvenc gyümölcse 'piros':
+             *  - írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+             * Azok az emberek, akinek a kedvenc gyümölcse 'zöld'
+             *  - ha a gyümölcs súlya 0.5 alatt van: 
+             *      -  írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+             *  - ha a gyümölcs súlya 0.5 felett van: 
+             *      -  írd ki az ember nevét és a gyümölcs nevét és színét és árát
+             */
+
+
 
             #endregion
 
@@ -157,9 +247,39 @@
             #endregion
 
             #region Hatodik feladat - dictionary beépitett metódus
+            /*
+             * kulcsok, értékek (gyümölcs neve), Count
+             * Remove kulcs alapján, ContainsKey, 
+             * 
+             */
+
+            /*
+             * Írd ki a dictionary kulcsait (az emberek neve)
+             * Töröld ki az 'ildi'-hez tartozó bejegyzést
+             * Nézd meg, hogy van-e 'ildi' kulcs a dictionary-ben
+             * 
+             */
+
+            /*
+             * Írd ki a dictionary-ben lévő gyümölcsök nevét
+             * Vedd fel saját magadat és a melletted ülőt a dictionary-be
+             * Írd ki a dictionary-ben lévő emberek nevét
+             * Töröld ki a hozzád tartozó bejegyzést
+             * Nézd meg, hogy van-e a te neveddel kulcs a dictionary-ben
+             * 
+             */
+
+            /*
+                Írd ki, hogy hány bejegyzés van a diciotnary-ben
+                Vedd fel magadat a dictionary-be CSAK AKKOR, ha még nem szerepel a neved alatt bejegyzés
+             */
+
             #endregion
 
             #region Hetedik feladat - dictionary listával
+
+            //Dictionary<string, List<Gyumolcs>>
+
             #endregion
         }
     }
